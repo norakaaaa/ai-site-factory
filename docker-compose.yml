@@ -1,0 +1,74 @@
+# Full stack: git clone → cp .env.example .env → docker compose up.
+# Demo runs with mock providers — no API keys required.
+services:
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: factory
+      POSTGRES_PASSWORD: factory
+      POSTGRES_DB: factory
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U factory"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mongo:
+    image: mongo:7
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: root
+      MONGO_INITDB_DATABASE: factory
+    ports: ["27017:27017"]
+    volumes:
+      - mongodata:/data/db
+      # Creates a read-only "reader" user for the web service (see spec 05).
+      - ./scripts/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  pipeline:
+    build: ./services/pipeline
+    env_file: .env
+    environment:
+      # Container-network hostnames override any localhost values in .env.
+      REDIS_URL: redis://redis:6379/0
+      DATABASE_URL: postgresql://factory:factory@postgres:5432/factory
+      MONGO_URL: mongodb://root:root@mongo:27017
+    ports: ["8000:8000"]
+    depends_on:
+      redis: { condition: service_healthy }
+      postgres: { condition: service_healthy }
+      mongo: { condition: service_healthy }
+
+  web:
+    build: ./services/web
+    env_file: .env
+    environment:
+      # reader user lives on the `factory` db → authSource must point there.
+      MONGO_READONLY_URL: mongodb://reader:reader@mongo:27017/factory?authSource=factory
+      MONGO_DB: factory
+      PIPELINE_URL: http://pipeline:8000
+    ports: ["3000:3000"]
+    depends_on:
+      mongo: { condition: service_healthy }
+      pipeline: { condition: service_started }
+
+volumes:
+  pgdata:
+  mongodata:

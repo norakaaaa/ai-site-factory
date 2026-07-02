@@ -1,0 +1,162 @@
+/*
+ * Shared template styling. First-party only — no external branding.
+ * Per-content-type accents are data-driven: each layout sets `data-content-type`
+ * on its root and the rules below swap `--accent` accordingly.
+ */
+
+.page {
+  --accent: #2563eb; /* default (generic) */
+  --ink: #1a1a1a;
+  --muted: #666;
+  --line: #e6e6e6;
+
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 5rem;
+  color: var(--ink);
+}
+
+/* Content-type accents — subtle, distinct per clean vertical. */
+.page[data-content-type="ecommerce"] {
+  --accent: #7c3aed;
+}
+.page[data-content-type="local-services"] {
+  --accent: #0891b2;
+}
+.page[data-content-type="small-business"] {
+  --accent: #ea580c;
+}
+.page[data-content-type="education"] {
+  --accent: #16a34a;
+}
+.page[data-content-type="generic"] {
+  --accent: #2563eb;
+}
+
+/* ── Hero ─────────────────────────────────────────────────────────────────── */
+.hero {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2rem;
+  margin-bottom: 2rem;
+}
+
+.heroCentered {
+  text-align: center;
+  border-bottom: none;
+}
+
+.kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 0 0 0.75rem;
+}
+
+.title {
+  font-size: 2.25rem;
+  line-height: 1.15;
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+}
+
+.lede {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0 0 1.5rem;
+}
+
+.heroImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin-top: 1.5rem;
+}
+
+/* ── Sections ─────────────────────────────────────────────────────────────── */
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.section {
+  border-left: 3px solid var(--accent);
+  padding-left: 1.25rem;
+}
+
+.sectionHeading {
+  font-size: 1.4rem;
+  font-weight: 650;
+  margin: 0 0 0.5rem;
+}
+
+.sectionBody {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #333;
+  margin: 0;
+  white-space: pre-line;
+}
+
+/* ── Landing variant ──────────────────────────────────────────────────────── */
+.featureGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.feature {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.5rem;
+}
+
+/* ── Article variant ──────────────────────────────────────────────────────── */
+.articleHeader {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.byline {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 1rem;
+}
+
+.prose {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  font-size: 1.075rem;
+  line-height: 1.75;
+}
+
+/* ── Call to action ───────────────────────────────────────────────────────── */
+.ctaBlock {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.ctaBlockCentered {
+  text-align: center;
+}
+
+.ctaButton {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+}
+
+.ctaButton:hover {
+  filter: brightness(0.94);
+}

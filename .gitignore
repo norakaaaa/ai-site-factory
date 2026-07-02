@@ -1,0 +1,33 @@
+# Secrets — NEVER commit real values. Use .env.example with placeholders.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+token*.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+.next/
+dist/
+build/
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Local working notes — not part of the public repo.
+BRIEF.md
+CLAUDE.md

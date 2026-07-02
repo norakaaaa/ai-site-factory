@@ -1,0 +1,3 @@
+# scripts/seed.py dependencies
+motor>=3.3,<4       # async Mongo driver (pulls in pymongo)
+httpx>=0.27,<1       # only exercised by SEED_MODE=pipeline
